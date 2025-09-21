@@ -1,0 +1,135 @@
+/* Scoped styles for Customer Reviews Plugin */
+.crp-wrapper * { box-sizing: border-box; }
+
+/* What I Imported From The PHP File - Extra edits styles  */
+ .crp-field { margin-bottom: 12px; }
+ .crp-field label { display: block; margin-bottom: 6px; font-weight: 600; }
+ .crp-media-wrapper { display:flex; align-items:center; gap:12px; }
+ .crp-media-wrapper img { max-height: 60px; border:1px solid #ddd; border-radius:4px; }
+
+
+/* Container */
+.crp-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 1% 1%;
+  gap: 0;
+}
+
+/* SIDE SECTIONS */
+.crp-wrapper .section-left,
+.crp-wrapper .section-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  flex: 0 0 12.5%;
+  max-width: 12.5%;
+  height: 444px;
+}
+
+.crp-wrapper .section-left img,
+.crp-wrapper .section-right img {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.crp-wrapper .section-left img:hover,
+.crp-wrapper .section-right img:hover { transform: scale(1.1); }
+
+/* SECTION WITH BACKGROUND (middle) */
+.crp-wrapper .section-middle {
+  flex: 0 0 73%;
+  max-width: 73%;
+  height: 444px;
+  padding: 24px;
+  background-image: url('../img/comment-bg.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* COMMENT BOX (kept exact, but responsive within middle) */
+.crp-wrapper .comment-box {
+  width: min(794px, 100%);
+  padding: 30px 30px;
+  background: rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border: 2px solid #fff;
+}
+
+/* Photo wrapper with glass/white border */
+.crp-wrapper .comment-photo-wrapper {
+  width: 282px;
+  height: 315px;
+  border-radius: 12px;
+  border: 2px solid #fff;
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.crp-wrapper .current-customer-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* COMMENT CONTENT */
+.crp-wrapper .comment-content-wrapper { flex: 1; display: flex; min-width: 0; }
+.crp-wrapper .comment-content-centeral { display: flex; flex-direction: column; justify-content: center; gap: 16px; flex: 1; min-width: 0; }
+
+.crp-wrapper .customer-information { display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+.crp-wrapper .customer-logo{ width: 96px; height: 40px ; object-fit: contain; }
+.crp-wrapper .title-customer-information { display: flex; flex-direction: column; text-align: right; }
+.crp-wrapper .customer-name { font-weight: bold; font-size: 20px; color:#2A313D ; line-height: 32px; }
+.crp-wrapper .customer-position { font-size: 14px; color: #969CA5; line-height: 100%; }
+
+.crp-wrapper .main-comment-content{ display: flex; justify-content: end; }
+.crp-wrapper .main-comment-content p { font-size: 16px; color: #212834; line-height: 28px; text-align: right; margin: 0; }
+
+/* Thumbnail exact sizes */
+.crp-wrapper .customer-1-picture{ width: 96px; height: 96px; }
+.crp-wrapper .customer-2-picture{ width: 80px; height: 80px; margin-right: 70px; }
+.crp-wrapper .customer-3-picture{ width: 64px; height: 64px; }
+.crp-wrapper .customer-4-picture{ width: 64px; height: 64px; }
+.crp-wrapper .customer-5-picture{ width: 80px; height: 80px; margin-left: 70px;}
+.crp-wrapper .customer-6-picture{ width: 96px; height: 96px; }
+
+/* Active thumbnail marker */
+.crp-wrapper .crp-thumb.crp-active { outline: 2px solid #fff; box-shadow: 0 2px 8px rgb(0 0 0);}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .crp-wrapper .section-middle { flex-basis: 70%; max-width: 70%; }
+  .crp-wrapper .section-left, .crp-wrapper .section-right { flex-basis: 15%; max-width: 15%; }
+}
+
+@media (max-width: 900px) {
+  .crp-wrapper { flex-direction: column; gap: 12px; }
+  .crp-wrapper .section-middle { flex: 0 0 auto; max-width: 100%; width: 100%; height: auto; padding: 16px; }
+  .crp-wrapper .comment-box { width: 100%; height: auto; flex-direction: column; align-items: stretch; }
+  .crp-wrapper .comment-photo-wrapper { width: 100%; max-width: 282px; height: 315px; margin: 0 auto; }
+  .crp-wrapper .section-left, .crp-wrapper .section-right { flex: 0 0 auto; max-width: 100%; width: 100%; height: auto; flex-direction: row; justify-content: center; gap: 12px; }
+}
+
